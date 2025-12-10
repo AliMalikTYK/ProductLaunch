@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,14 +8,11 @@
         :root {
             --brand-blue: #1e3a8a;
             --light-blue-text: #bfdbfe;
-            --low-contrast-red: #f87171;
+            --accent-red: #b91c1c; /* higher contrast than before */
+            --button-blue: #2563eb;
             --dark-gray: #4b5563;
         }
 
-        :focus {
-            outline: none;
-        }
-        
         body {
             font-family: 'Inter', sans-serif;
             font-size: 16px; 
@@ -36,9 +33,9 @@
         .header {
             background-color: var(--brand-blue);
             color: white;
-            padding-top: 1rem; /* py-4 */
-            padding-bottom: 1rem; /* py-4 */
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-xl */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
             position: sticky;
             top: 0;
             z-index: 10;
@@ -81,7 +78,7 @@
             border: 1px solid #d1d5db;
         }
         .search-input::placeholder {
-            color: #d1d5db;
+            color: #9ca3af;
             opacity: 1; 
         }
 
@@ -90,14 +87,14 @@
         }
 
         .sale-indicator {
-            color: var(--low-contrast-red);
+            color: var(--accent-red);
             font-size: 1.5rem;
             font-weight: bold;
         }
 
-        .low-contrast-button {
-            background-color: #3b82f6;
-            color: var(--light-blue-text);
+        .primary-button {
+            background-color: var(--button-blue);
+            color: #ffffff; /* higher contrast */
             display: block;
             text-align: center;
             padding: 1rem;
@@ -107,8 +104,9 @@
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
             transition: all 0.2s;
             font-size: 1.25rem;
+            border: none;
         }
-        .low-contrast-button:hover {
+        .primary-button:hover {
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
 
@@ -163,17 +161,84 @@
             margin-top: 0;
             margin-bottom: 0;
         }
+
+        .color-swatch {
+            height: 24px;
+            width: 24px;
+            border-radius: 9999px;
+            cursor: pointer;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+
+        .color-swatch:focus-visible,
+        .primary-link-button:focus-visible,
+        .primary-button:focus-visible,
+        .icon-button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #facc15;
+            outline-offset: 3px;
+        }
+
+        .primary-link-button {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            cursor: pointer;
+            margin-top: 16px;
+            display: inline-block;
+            background: none;
+            border: none;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .visually-hidden {
+            border: 0;
+            clip: rect(0 0 0 0);
+            height: 1px;
+            margin: -1px;
+            overflow: hidden;
+            padding: 0;
+            position: absolute;
+            width: 1px;
+            white-space: nowrap;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: 0;
+            background: #ffffff;
+            color: #000000;
+            padding: 8px 12px;
+            z-index: 1000;
+        }
+        .skip-link:focus {
+            left: 0;
+        }
+
+        .icon-button {
+            background-color: #d1d5db;
+            padding: 12px;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .icon-button:hover {
+            background-color: #9ca3af;
+        }
     </style>
     
     <script>
-
         function addToCart() {
             const cartStatus = document.getElementById('cart-status');
             cartStatus.textContent = "Item added to cart! Proceed to checkout.";
             cartStatus.style.display = 'block';
-            cartStatus.style.backgroundColor = '#d1fae5';
-            cartStatus.style.color = '#065f46';
-            cartStatus.style.border = '1px solid #065f46'; 
         }
 
         function changeColor(colorName) {
@@ -183,49 +248,51 @@
         }
         
         window.onload = function() {
-            document.getElementById('next-product-span').addEventListener('click', function() {
-                alert('Viewing next product (non-focusable)'); 
-            });
-        }
+            const nextProductButton = document.getElementById('next-product-button');
+            if (nextProductButton) {
+                nextProductButton.addEventListener('click', function () {
+                    alert('Viewing next product');
+                });
+            }
+        };
     </script>
 </head>
 <body>
 
-    <div class="header">
-        <div class="container flex-row-center">
-            <h2 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -0.05em;">Product X</h2>
-            
-            <div style="display: flex; align-items: center; gap: 1rem;">
-                <input type="search" placeholder="Search products..." class="search-input" title="Search input">
-                
-                <button style="color: white; border: none; background: none; cursor: pointer;">
-                    <svg xmlns="http://www.w3.org/2000/svg" style="height: 24px; width: 24px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <main class="container main-content" style="padding-top: 24px; padding-bottom: 24px; margin-top: 0; margin-bottom: 0;">
-        
-        <section id="product-spotlight" class="product-section">
+    <header class="header">
+        <div class="container flex-row-center">
+            <h1 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -0.05em; margin: 0;">Product X</h1>
             
+            <form role="search" aria-label="Product search">
+                <label for="site-search" class="visually-hidden">Search products</label>
+                <input id="site-search" type="search" placeholder="Search products..." class="search-input">
+            </form>
+        </div>
+    </header>
+
+    <main id="main-content" class="container main-content" style="padding-top: 24px; padding-bottom: 24px; margin-top: 0; margin-bottom: 0;">
+        
+        <section id="product-spotlight" class="product-section" aria-labelledby="product-spotlight-heading">
+            <h2 id="product-spotlight-heading" style="position: absolute; left: -9999px;">Product X spotlight</h2>
             <div class="product-layout">
                 <div>
-                    <a href="#full-res" style="display: block;">
-                        <img id="product-image" src="https://placehold.co/400x400/1e3a8a/f0f0f0?text=Product+BLUE" alt="" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06); width: 100%; height: auto;">
-                        <span style="display: block; text-align: center; margin-top: 4px; font-size: 0.875rem; color: var(--brand-blue);">View Product Image</span>
+                    <a href="https://placehold.co/800x800/1e3a8a/f0f0f0?text=Product+BLUE">
+                        <img id="product-image" src="https://placehold.co/400x400/1e3a8a/f0f0f0?text=Product+BLUE" 
+                             alt="Product X smartwatch in blue colour" 
+                             style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06); width: 100%; height: auto;">
+                        <span style="display: block; text-align: center; margin-top: 4px; font-size: 0.875rem; color: var(--brand-blue);">View larger product image</span>
                     </a>
                     
-                    <div style="display: flex; margin-top: 16px; gap: 12px; justify-content: center;">
-                        <span style="font-size: 0.875rem; font-weight: 600;">Color: <span id="current-color">Blue</span></span>
+                    <div style="display: flex; margin-top: 16px; gap: 12px; justify-content: center; align-items: center;">
+                        <span style="font-size: 0.875rem; font-weight: 600;">Colour: <span id="current-color">Blue</span></span>
                         
-                        <span onclick="changeColor('Black')" style="height: 24px; width: 24px; background-color: #1f2937; border-radius: 9999px; cursor: pointer; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);" title="Black color option"></span>
+                        <button type="button" class="color-swatch" style="background-color: #1f2937;" onclick="changeColor('Black')" aria-label="Choose black colour"></button>
                         
-                        <span onclick="changeColor('White')" style="height: 24px; width: 24px; background-color: #e5e7eb; border-radius: 9999px; cursor: pointer; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);" title="White color option"></span>
+                        <button type="button" class="color-swatch" style="background-color: #e5e7eb;" onclick="changeColor('White')" aria-label="Choose white colour"></button>
                         
-                        <span id="buy-now-btn" onclick="changeColor('Red')" style="height: 24px; width: 24px; background-color: #dc2626; border-radius: 9999px; cursor: pointer; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);" title="Red color option"></span>
+                        <button type="button" class="color-swatch" style="background-color: #dc2626;" onclick="changeColor('Red')" aria-label="Choose red colour"></button>
                     </div>
                 </div>
 
@@ -235,59 +302,67 @@
                     
                     <p style="font-size: 3rem; font-weight: 800; color: #111827;">$299.00</p>
                     
-                    <div style="color: #4b5563;" tabindex="10">
-                        <p>Experience the future on your wrist with the Product X Ultra. Featuring an all-day battery and advanced health monitoring.</p>
-                    </div>
+                    <p style="color: #4b5563;">
+                        Experience the future on your wrist with the Product X Ultra. Featuring an all-day battery and advanced health monitoring.
+                    </p>
 
-                    <div style="display: flex; align-items: center; gap: 0.5rem; padding-top: 1rem;">
-                        <label for="config-id">Hidden Configuration ID:</label>
+                    <div aria-hidden="true" hidden>
                         <input type="hidden" id="config-id" value="ZXU221">
                     </div>
 
-                    <select id="size-select" class="input-style">
-                        <option value="">-- Select Size --</option>
-                        <option value="42mm">42mm (Standard)</option>
-                        <option value="46mm">46mm (Large)</option>
-                    </select>
+                    <div>
+                        <label for="size-select">Choose case size</label>
+                        <select id="size-select" class="input-style">
+                            <option value="">-- Select Size --</option>
+                            <option value="42mm">42mm (Standard)</option>
+                            <option value="46mm">46mm (Large)</option>
+                        </select>
+                    </div>
                     
-                    <input type="number" id="quantity" class="input-style" placeholder="Quantity (Required)" min="1" value="1">
+                    <div>
+                        <label for="quantity">Quantity <span aria-hidden="true">*</span></label>
+                        <input type="number" id="quantity" class="input-style" min="1" value="1" required aria-required="true">
+                    </div>
 
-                    <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
-                        <p style="font-weight: 500;">Strap Material:</p>
+                    <fieldset style="border: none; padding: 0; margin: 0;">
+                        <legend style="font-weight: 500; margin-bottom: 0.5rem;">Strap material</legend>
                         <div style="display: flex; align-items: center; gap: 1rem;">
-                            <input type="radio" name="strap" id="strap-silicone" value="silicone" style="height: 16px; width: 16px; color: var(--brand-blue);">
-                            <label for="strap-silicone">Silicone Sport</label>
+                            <div>
+                                <input type="radio" name="strap" id="strap-silicone" value="silicone" style="height: 16px; width: 16px;">
+                                <label for="strap-silicone">Silicone sport</label>
+                            </div>
 
-                            <input type="radio" name="strap" id="strap-leather" value="leather" style="height: 16px; width: 16px; color: var(--brand-blue);">
-                            <span>Leather Classic</span>
+                            <div>
+                                <input type="radio" name="strap" id="strap-leather" value="leather" style="height: 16px; width: 16px;">
+                                <label for="strap-leather">Leather classic</label>
+                            </div>
                         </div>
-                    </div>
+                    </fieldset>
 
-                    <div id="buy-now-btn" class="low-contrast-button"
-                        onclick="addToCart()" accesskey="b" role="button" tabindex="0">
-                        Add to Cart
-                    </div>
+                    <button id="add-to-cart-btn" class="primary-button" type="button" onclick="addToCart()">
+                        Add to cart
+                    </button>
                     
-                    <div id="cart-status" style="display: none; padding: 12px; border-radius: 8px; text-align: center; font-weight: 600; margin-top: 16px;"></div>
+                    <div id="cart-status" role="status" aria-live="polite" aria-atomic="true" style="display: none; padding: 12px; border-radius: 8px; text-align: center; font-weight: 600; margin-top: 16px; background-color: #d1fae5; color: #065f46; border: 1px solid #065f46;"></div>
                 </div>
             </div>
         </section>
 
-        <div id="features" class="product-section" style="margin-bottom: 0;">
-            <h3 style="font-size: 1.875rem; font-weight: 600; color: var(--brand-blue); margin-bottom: 1.5rem;">Core Features</h3>
+        <section id="features" class="product-section" aria-labelledby="features-heading" style="margin-bottom: 0;">
+            <h2 id="features-heading" style="font-size: 1.875rem; font-weight: 600; color: var(--brand-blue); margin-bottom: 1.5rem;">Core features</h2>
             
             <div class="features-grid">
                 <div class="feature-card">
-                    <p style="font-size: 1.25rem; font-weight: 500;">1. Always-On Display</p>
+                    <p style="font-size: 1.25rem; font-weight: 500;">Always-on display</p>
                     <p style="font-size: 0.875rem; color: #4b5563; margin-top: 4px;">Check your metrics at a glance, day or night.</p>
                 </div>
                 <div class="feature-card">
-                    <img src="https://placehold.co/50x50/f97316/ffffff?text=H" style="float: right;">
-                    <p style="font-size: 1.25rem; font-weight: 500;">2. Ultra Health Monitoring</p>
-                    <p style="font-size: 0.875rem; color: #4b5563; margin-top: 4px;">ECG, Sleep Tracking, and Blood Oxygen.</p>
+                    <img src="https://placehold.co/50x50/f97316/ffffff?text=H" alt="" style="float: right;" aria-hidden="true">
+                    <p style="font-size: 1.25rem; font-weight: 500;">Ultra health monitoring</p>
+                    <p style="font-size: 0.875rem; color: #4b5563; margin-top: 4px;">ECG, sleep tracking, and blood oxygen.</p>
                 </div>
                 <div class="feature-card">
-                    <p style="font-size: 1.25rem; font-weight: 500;">3. Waterproof Design</p>
+                    <p style="font-size: 1.25rem; font-weight: 500;">Waterproof design</p>
                     <p style="font-size: 0.875rem; color: #4b5563; margin-top: 4px;">Rated IP68 for swimming and harsh conditions.</p>
                 </div>
             </div>
@@ -295,51 +370,52 @@
             <p style="font-size: 0.875rem; margin-top: 2rem; color: #6b7280;" class="justified-text">
                 The Product X Smartwatch represents a major leap in wearable technology. We've redesigned the chip architecture for 50% better performance while maintaining its slim profile. This focus on efficiency ensures that your device keeps pace with your demanding schedule, offering reliability when you need it most.
             </p>
-        </div>
+        </section>
 
-        <section id="reviews" class="product-section">
-            <h3 style="font-size: 1.875rem; font-weight: 600; color: var(--brand-blue); margin-bottom: 1.5rem;">What People Are Saying</h3>
+        <section id="reviews" class="product-section" aria-labelledby="reviews-heading">
+            <h2 id="reviews-heading" style="font-size: 1.875rem; font-weight: 600; color: var(--brand-blue); margin-bottom: 1.5rem;">What people are saying</h2>
             
             <div class="review-divider">
-                <h6 style="font-size: 1.125rem; font-weight: 500;">"Best Smartwatch on the market."</h6>
+                <h3 style="font-size: 1.125rem; font-weight: 500; margin-top: 0;">"Best smartwatch on the market."</h3>
                 
                 <p style="font-size: 0.875rem; color: #4b5563; margin-top: 4px;">
                     I found the battery life to be incredibly <b style="color: #059669;">long-lasting</b> and the OS very <i>intuitive</i>.
                 </p>
                 
                 <div style="display: flex; align-items: center; margin-top: 12px;">
-                    <img src="https://placehold.co/50x50/d1d5db/374151?text=A" alt="picture" class="review-author-img">
+                    <img src="https://placehold.co/50x50/d1d5db/374151?text=A" alt="Portrait of reviewer Alex M." class="review-author-img">
                     <p style="font-size: 0.875rem; font-weight: 600;">Alex M.</p>
                 </div>
             </div>
 
             <div class="review-divider">
-                <h6 style="font-size: 1.125rem; font-weight: 500;">"A solid upgrade."</h6>
+                <h3 style="font-size: 1.125rem; font-weight: 500; margin-top: 0;">"A solid upgrade."</h3>
                 <p style="font-size: 0.875rem; color: #4b5563; margin-top: 4px;">Worth the money if you're looking for advanced fitness tracking capabilities.</p>
             </div>
             
-            <span id="next-product-span" style="font-size: 0.875rem; font-weight: 700; color: var(--brand-blue); cursor: pointer; margin-top: 16px; display: block;">
-                View All 4,500 Reviews &gt;
-            </span>
+            <button id="next-product-button" type="button" class="primary-link-button">
+                View all 4,500 reviews &gt;
+            </button>
         </section>
 
-        <section id="tech-specs" class="product-section">
-            <h3 style="font-size: 1.875rem; font-weight: 600; color: var(--brand-blue); margin-bottom: 1.5rem;">Technical Specifications</h3>
+        <section id="tech-specs" class="product-section" aria-labelledby="tech-specs-heading">
+            <h2 id="tech-specs-heading" style="font-size: 1.875rem; font-weight: 600; color: var(--brand-blue); margin-bottom: 1.5rem;">Technical specifications</h2>
             
             <table style="width: 100%; text-align: left; border-collapse: collapse; border: 1px solid #e5e7eb;">
+                <caption class="visually-hidden">Technical details of Product X smartwatch</caption>
                 <thead>
                     <tr style="background-color: #f9fafb;">
-                        <th style="border: 1px solid #e5e7eb; padding: 12px; font-weight: 500;">Feature</th>
-                        <th style="border: 1px solid #e5e7eb; padding: 12px; font-weight: 500;">Detail</th>
+                        <th scope="col" style="border: 1px solid #e5e7eb; padding: 12px; font-weight: 500;">Feature</th>
+                        <th scope="col" style="border: 1px solid #e5e7eb; padding: 12px; font-weight: 500;">Detail</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td style="border: 1px solid #e5e7eb; padding: 12px;">Storage</td>
+                        <th scope="row" style="border: 1px solid #e5e7eb; padding: 12px;">Storage</th>
                         <td style="border: 1px solid #e5e7eb; padding: 12px;">32 GB</td>
                     </tr>
                     <tr>
-                        <td style="border: 1px solid #e5e7eb; padding: 12px;">Battery</td>
+                        <th scope="row" style="border: 1px solid #e5e7eb; padding: 12px;">Battery</th>
                         <td style="border: 1px solid #e5e7eb; padding: 12px;">Up to 7 days</td>
                     </tr>
                 </tbody>
@@ -347,35 +423,38 @@
             
         </section>
         
-        <section id="promo" class="product-section">
-            <h3 style="font-size: 1.875rem; font-weight: 600; color: var(--brand-blue); margin-bottom: 1.5rem;">Product Unboxing</h3>
+        <section id="promo" class="product-section" aria-labelledby="promo-heading">
+            <h2 id="promo-heading" style="font-size: 1.875rem; font-weight: 600; color: var(--brand-blue); margin-bottom: 1.5rem;">Product unboxing</h2>
 
-            <img src="https://placehold.co/400x100/1e3a8a/60a5fa?text=Limited+Time+Offer+-+Free+Shipping" alt="" style="border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 1rem; width: 100%; height: auto;">
+            <img src="https://placehold.co/400x100/1e3a8a/60a5fa?text=Limited+Time+Offer+-+Free+Shipping" 
+                 alt="Limited time offer banner with free shipping text" 
+                 style="border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 1rem; width: 100%; height: auto;">
             
             <p style="font-size: 0.875rem; color: #6b7280; margin-bottom: 8px;">Watch a full product demonstration:</p>
-            <iframe width="100%" height="250" src="https://www.youtube.com/embed/S_T10uPq65g" frameborder="0" allowfullscreen></iframe>
+            <iframe width="100%" height="250" src="https://www.youtube.com/embed/S_T10uPq65g" frameborder="0" allowfullscreen title="Product X unboxing video"></iframe>
             
         </section>
         
         <div style="display: flex; justify-content: center; align-items: center; padding-top: 24px; padding-bottom: 24px;">
-            <button style="background-color: #d1d5db; padding: 12px; border-radius: 9999px; border: none; cursor: pointer; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);" 
-                onmouseover="this.style.backgroundColor='#9ca3af'" onmouseout="this.style.backgroundColor='#d1d5db'">
+            <button class="icon-button" type="button" aria-label="Notification preferences">
                 <span style="color: var(--dark-gray);">&#128276;</span> 
             </button>
             
-            <a href="#search" style="margin-left: 1rem; margin-right: 1rem; height: 10px; width: 10px;"></a>
-            
-            <p style="font-size: 0.875rem; font-weight: 600; margin-right: 1rem;">
-                &#128717; Free 30-Day Returns.
+            <p style="font-size: 0.875rem; font-weight: 600; margin-left: 1rem;">
+                &#128717; Free 30-day returns.
             </p>
         </div>
 
         <div style="text-align: center; margin-top: 24px;">
             <p style="font-size: 1.125rem; font-weight: 500; color: var(--brand-blue);">Need help?</p>
             
-            <span onclick="console.log('Email support clicked');" style="color: var(--brand-blue); text-decoration: underline; cursor: pointer;">Email Customer Support</span>
+            <a href="mailto:support@example.com" style="color: var(--brand-blue); text-decoration: underline;">
+                Email customer support
+            </a>
             
-            <a style="margin-left: 1rem; color: var(--brand-blue); text-decoration: underline;">Find a Store</a>
+            <a href="/stores" style="margin-left: 1rem; color: var(--brand-blue); text-decoration: underline;">
+                Find a store
+            </a>
         </div>
 
     </main>
@@ -385,12 +464,12 @@
             <p>&copy; 2025 Product Tech. All rights reserved.</p>
             
             <p style="font-size: 0.75rem; margin-top: 8px;">
-                Review our full policy. <a href="/warranty" target="_blank" style="color: #9ca3af; text-decoration: underline;">More Details</a>.
+                Review our full policy. <a href="/warranty" target="_blank" style="color: #9ca3af; text-decoration: underline;">More details</a>.
             </p>
 
             <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 8px;">
-                <input type="checkbox" name="terms-agree" style="height: 16px; width: 16px; color: var(--brand-blue); border-radius: 4px;">
-                <span>I agree to the Terms of Service.</span>
+                <input type="checkbox" id="terms-agree" name="terms-agree" style="height: 16px; width: 16px;">
+                <label for="terms-agree">I agree to the Terms of Service.</label>
             </div>
             
         </div>
